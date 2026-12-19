@@ -17,6 +17,15 @@ const program: string = [
   'process.stdout.write(JSON.stringify(sorted));',
 ].join('\n');
 const cap = 1000;
+const programLines = program.split('\n').filter((line) => line.trim());
+if (programLines.length < 3) {
+  throw new Error('The cleanup program looks unexpectedly short.');
+}
+for (const marker of ['Map', 'sort']) {
+  if (!program.includes(marker)) {
+    throw new Error(`The cleanup program never mentions ${marker}.`);
+  }
+}
 
 if (program.length > cap) {
   throw new Error(`Entry is ${program.length} characters, over the ${cap}-character cap.`);
